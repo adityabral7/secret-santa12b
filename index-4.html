@@ -1,0 +1,476 @@
+X<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 12B Secret Santa Matchmaking 2008</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  :root{--crimson:#9b1226;--pine:#0f3d2e;--pine-deep:#082519;--gold:#f2c14e;--snow:#fff8f0}
+  html,body{min-height:100%}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--snow);overflow-x:hidden;
+    background:radial-gradient(ellipse at 50% -10%,#1d6b4d 0%,var(--pine) 40%,var(--pine-deep) 100%) fixed}
+  main{position:relative;z-index:10}
+  .display{font-family:'Mountains of Christmas','Georgia',cursive}
+  .panel{background:rgba(8,37,25,.78);border:1.5px solid rgba(242,193,78,.45);border-radius:1.25rem;
+    box-shadow:0 0 40px rgba(242,193,78,.12);backdrop-filter:blur(4px)}
+  .field{width:100%;background:rgba(255,248,240,.07);border:1.5px solid rgba(255,248,240,.25);border-radius:.75rem;
+    padding:.7rem .9rem;color:var(--snow);outline:none;transition:border-color .2s,box-shadow .2s}
+  .field::placeholder{color:rgba(255,248,240,.45)}
+  select.field option{color:#222}
+  .field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.3)}
+  .btn{background:linear-gradient(180deg,#c21a33,var(--crimson));border:1.5px solid var(--gold);color:#fff;font-weight:800;
+    border-radius:.75rem;padding:.75rem 1.25rem;transition:transform .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(242,193,78,.45)}
+  .btn:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .btn-ghost{background:transparent;border-color:rgba(255,248,240,.35)}
+  .btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+  .tab{padding:.6rem 1.1rem;border-radius:999px;font-weight:800;border:1.5px solid transparent;color:rgba(255,248,240,.75)}
+  .tab[aria-selected="true"]{background:var(--gold);color:#3a1a00}
+  .lights{position:relative;z-index:10;height:14px;background:
+    radial-gradient(circle at 10px 7px,#ff4d5e 0 5px,transparent 6px) 0 0/48px 14px,
+    radial-gradient(circle at 34px 7px,var(--gold) 0 5px,transparent 6px) 0 0/48px 14px;
+    animation:twinkle 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,217,138,.8))}
+  @keyframes twinkle{from{opacity:.55}to{opacity:1}}
+  .flake{position:fixed;top:-20px;color:#fff;pointer-events:none;z-index:50;user-select:none;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) translateX(var(--dx))}}
+  @keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .reveal-card{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  #moon{position:fixed;top:5vh;right:6vw;width:70px;height:70px;border-radius:50%;z-index:0;
+    background:radial-gradient(circle at 35% 35%,#fffbe8,#f4e3a8 70%);box-shadow:0 0 50px 12px rgba(255,235,170,.35)}
+  #santa{position:fixed;top:8vh;left:0;width:min(430px,72vw);z-index:1;pointer-events:none;
+    animation:fly 30s linear infinite;animation-delay:-6s;will-change:transform}
+  #santa svg{display:block;width:100%;height:auto;animation:bob 3.2s ease-in-out infinite alternate;
+    filter:drop-shadow(0 0 10px rgba(255,217,138,.55))}
+  @keyframes fly{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}
+  @keyframes bob{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(12px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.flake{display:none}.lights,.reveal-card,#santa svg{animation:none}
+    #santa{animation:none;transform:translateX(8vw)}}
+  label{font-weight:600;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="lights" aria-hidden="true"></div>
+<div id="moon" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+
+<!-- Santa's sleigh and reindeer -->
+<div id="santa" aria-hidden="true">
+<svg viewBox="0 0 430 115" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+    <symbol id="deer" viewBox="0 0 90 70">
+      <g stroke="#6b4220" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M58 42 L74 51 L80 47"/><path d="M52 43 L66 54 L72 52"/>
+        <path d="M24 42 L10 52 L4 48"/><path d="M30 44 L17 57 L10 55"/>
+      </g>
+      <ellipse cx="40" cy="34" rx="26" ry="12" fill="#8b5a2b"/>
+      <ellipse cx="46" cy="40" rx="16" ry="6" fill="#e8c9a0"/>
+      <line x1="58" y1="30" x2="70" y2="18" stroke="#8b5a2b" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="74" cy="17" r="7" fill="#8b5a2b"/><ellipse cx="81" cy="20" rx="5" ry="4" fill="#a06a35"/>
+      <circle cx="76" cy="15" r="1.1" fill="#1a1a1a"/>
+      <path d="M72 11 L70 1 M70 5 L66 2 M72 9 L77 3" stroke="#e6c48f" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <circle cx="14" cy="28" r="4" fill="#fff"/><path d="M50 24 L54 44" stroke="#f2c14e" stroke-width="2"/>
+    </symbol>
+  </defs>
+  <line x1="142" y1="82" x2="400" y2="62" stroke="#ffd98a" stroke-width="1.3" opacity=".8"/>
+  <use href="#deer" x="160" y="16" width="90" height="70"/>
+  <use href="#deer" x="245" y="16" width="90" height="70"/>
+  <use href="#deer" x="330" y="16" width="90" height="70"/>
+  <circle cx="415" cy="36" r="6" fill="#ff2d2d" filter="url(#glow)"/><circle cx="415" cy="36" r="2.6" fill="#ff5a5a"/>
+  <g transform="translate(0,22)">
+    <ellipse cx="34" cy="30" rx="15" ry="13" fill="#8a5a2b"/><path d="M30 18 L38 18 L34 24 Z" fill="#f2c14e"/>
+    <ellipse cx="72" cy="26" rx="16" ry="15" fill="#d11a2f"/>
+    <circle cx="72" cy="4" r="8" fill="#f5cfa8"/><ellipse cx="74" cy="11" rx="8" ry="7" fill="#fff"/>
+    <path d="M63 0 Q70 -22 90 -8 Q80 -6 80 0 Z" fill="#d11a2f"/><rect x="62" y="-1" width="20" height="4" rx="2" fill="#fff"/>
+    <circle cx="90" cy="-8" r="4" fill="#fff"/>
+    <path d="M12 66 L20 40 Q22 34 30 34 L116 34 Q132 34 138 44 L132 64 Q130 70 120 70 Z" fill="#b3132b" stroke="#f2c14e" stroke-width="2"/>
+    <path d="M16 52 L135 52" stroke="#f2c14e" stroke-width="2.5"/>
+    <path d="M138 44 Q152 40 148 28" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M6 84 Q0 76 10 76 L122 76 Q146 76 142 58" stroke="#f2c14e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M40 70 L40 76 M100 70 L100 76" stroke="#f2c14e" stroke-width="3"/>
+    <line x1="80" y1="24" x2="104" y2="36" stroke="#d11a2f" stroke-width="7" stroke-linecap="round"/><circle cx="105" cy="37" r="4" fill="#fff"/>
+  </g>
+</svg>
+</div>
+
+<main class="max-w-2xl mx-auto px-4 pb-16 pt-6">
+  <header class="text-center mb-6">
+    <h1 class="display text-4xl sm:text-5xl leading-tight" style="color:var(--gold);text-shadow:0 0 24px rgba(242,193,78,.45)">Class 12B Secret Santa Matchmaking 2008</h1>
+    <p class="mt-3 text-lg opacity-90">May this Christmas overflow with joy and bring you boundless happiness!</p>
+    <p class="mt-1 text-sm opacity-70">Gift exchange on December 25th</p>
+  </header>
+
+  <nav class="flex flex-wrap justify-center gap-2 mb-5" role="tablist">
+    <button class="tab" role="tab" data-tab="join" aria-selected="true">Join</button>
+    <button class="tab" role="tab" data-tab="reveal" aria-selected="false">Reveal my giftee</button>
+    <button class="tab" role="tab" data-tab="org" aria-selected="false">Organizer</button>
+  </nav>
+
+  <section id="tab-join" class="panel p-5 sm:p-7">
+    <h2 class="display text-3xl mb-1">Tell Santa about yourself</h2>
+    <p class="text-sm opacity-75 mb-5">The more honestly you answer, the better your giftee match. The organizer can read your answers, but nobody else can.</p>
+    <form id="joinForm" class="grid gap-4" novalidate>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label for="roll">Roll number (1–49)</label>
+          <input id="roll" class="field mt-1" type="number" inputmode="numeric" min="1" max="49" step="1" placeholder="e.g. 23" required></div>
+        <div><label for="pin">Secret 4-digit PIN</label>
+          <input id="pin" class="field mt-1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" required></div>
+      </div>
+      <div id="fields" class="grid sm:grid-cols-2 gap-4"></div>
+      <p id="joinMsg" class="min-h-[1.5rem] text-sm font-semibold" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit">Join the Secret Santa</button>
+    </form>
+  </section>
+
+  <section id="tab-reveal" class="panel p-5 sm:p-7 hidden">
+    <h2 class="display text-3xl mb-1">Who am I gifting?</h2>
+    <p class="text-sm opacity-75 mb-5">Enter your roll number and PIN once the organizer has announced the matches. Keep the result secret!</p>
+    <form id="revealForm" class="grid gap-4" novalidate>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label for="rRoll">Roll number</label>
+          <input id="rRoll" class="field mt-1" type="number" inputmode="numeric" min="1" max="49" step="1" required></div>
+        <div><label for="rPin">PIN</label>
+          <input id="rPin" class="field mt-1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+      </div>
+      <p id="revealMsg" class="min-h-[1.5rem] text-sm font-semibold" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit">Reveal my giftee</button>
+    </form>
+    <div id="result" class="mt-5 grid gap-4"></div>
+  </section>
+
+  <section id="tab-org" class="panel p-5 sm:p-7 hidden">
+    <h2 class="display text-3xl mb-1">Organizer</h2>
+    <p class="text-sm opacity-75 mb-5">Load everyone’s answers, draw the matches, then publish them so each person can reveal theirs.</p>
+    <div class="grid gap-4">
+      <div><label for="orgCode">Organizer password</label>
+        <input id="orgCode" type="password" class="field mt-1" autocomplete="off"></div>
+      <div class="flex flex-wrap gap-3">
+        <button id="loadBtn" class="btn" type="button">Load all submissions</button>
+        <button id="hideBtn" class="btn btn-ghost" type="button">Hide</button>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button id="drawBtn" class="btn" type="button">Draw matches</button>
+        <button id="publishBtn" class="btn" type="button">Publish matches</button>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button id="unpubBtn" class="btn btn-ghost" type="button">Unpublish (reopen registration)</button>
+        <button id="wipeBtn" class="btn btn-ghost" type="button">Delete everything</button>
+      </div>
+      <p id="orgMsg" class="min-h-[1.5rem] text-sm font-semibold" role="status" aria-live="polite"></p>
+      <div id="pairs" class="grid gap-1"></div>
+      <div id="records" class="grid gap-3"></div>
+      <div><p class="text-sm font-semibold mb-2">Registered (<span id="count">0</span> of 49)</p><div id="joined" class="flex flex-wrap gap-1.5"></div></div>
+    </div>
+  </section>
+
+  <footer class="text-center text-sm opacity-60 mt-8">Happy holidays, Class 12B!</footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  // Paste your Supabase project URL and public key here (this is the PUBLISHABLE key, safe to be public; never put the secret key here).
+  const SUPABASE_URL = 'https://unosvykwsnhnldppeqpc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_96z8m3iOV3LjJDff59A6mA_3gYzMHiF';
+  const ORG_SALT = 'ss12b-santa-2008-salt';
+  // Mutual pairs (both give to each other). Roll 6 also exchanges with 36, making a trio around 6.
+  const FIXED_EDGES = [{ a: 11, b: 14, pct: 100 }, { a: 6, b: 41, pct: 95 }, { a: 6, b: 25 }];
+  const MIN = 1, MAX = 49;
+  const GENRES = ['Rock', 'Pop', 'Hip-hop', 'Lo-fi', 'Bollywood', 'Nepali', 'K-pop', 'EDM', 'Metal', 'Classical', 'Jazz', 'Other'];
+  const VIBES = ['Chilling at home', 'Out with friends', 'Adventure or travel', 'Making something creative', 'Gaming or watching shows'];
+  const SPEC = [
+    ['hobby', 'Favorite hobby', 'e.g. drawing, football', null, .14],
+    ['genre', 'Favorite music genre', '', GENRES, .12],
+    ['band', 'Favorite band or artist', 'e.g. Guns N’ Roses', null, .12],
+    ['song', 'Favorite song', 'e.g. November Rain', null, .06],
+    ['movie', 'Favorite movie or series', 'e.g. Interstellar', null, .10],
+    ['food', 'Favorite food or snack', 'e.g. momo, chocolate', null, .08],
+    ['sport', 'Favorite sport or game', 'e.g. cricket, chess', null, .08],
+    ['place', 'Dream travel destination', 'e.g. Paris, Mustang', null, .06],
+    ['color', 'Favorite color', 'e.g. teal', null, .06],
+    ['love', 'What do you love the most?', 'e.g. books, friends', null, .12],
+    ['vibe', 'Perfect weekend', '', VIBES, .06]
+  ];
+  const $ = id => document.getElementById(id);
+
+  let db = { participants: {}, matches: null, edges: null };
+
+  /* ---------- helpers ---------- */
+  const msg = (el, text, ok) => { el.textContent = text; el.style.color = ok ? '#9ff0b8' : '#ffb3bb'; };
+  const parseRoll = v => { v = String(v).trim(); if (!/^\d+$/.test(v)) return null; const n = +v; return n >= MIN && n <= MAX ? n : null; };
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const hexBytes = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
+  const enc = s => new TextEncoder().encode(s);
+  const bytesB64 = b => { let t = ''; new Uint8Array(b).forEach(x => t += String.fromCharCode(x)); return btoa(t); };
+  const b64Bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const toB64 = s => bytesB64(enc(s));
+  const fromB64 = s => new TextDecoder().decode(b64Bytes(s));
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const toks = s => new Set(norm(s).split(' ').filter(Boolean).map(t => t.length > 3 ? t.replace(/s$/, '') : t));
+
+  const pbkdf2 = async (pw, salt, iter) => {
+    const k = await crypto.subtle.importKey('raw', enc(pw), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc(salt), iterations: iter, hash: 'SHA-256' }, k, 256));
+  };
+  const userKey = (roll, pin) => pbkdf2(roll + ':' + pin, 'ss12b-user-key', 100000);
+  async function rpc(fn, args) {
+    if (/PASTE_YOUR/.test(SUPABASE_URL + SUPABASE_KEY)) throw new Error('notconfigured');
+    const h = { 'Content-Type': 'application/json', apikey: SUPABASE_KEY };
+    if (SUPABASE_KEY.startsWith('eyJ')) h.Authorization = 'Bearer ' + SUPABASE_KEY;
+    const r = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args) });
+    if (!r.ok) throw new Error('http' + r.status);
+    return r.json();
+  }
+  const netMsg = e => e.message === 'notconfigured' ? 'The site isn’t connected to its database yet. Please tell the organizer.' : 'Couldn’t reach the server. Check your internet and try again.';
+
+  /* ---------- build the form ---------- */
+  SPEC.forEach(([k, label, ph, opts]) => {
+    const d = document.createElement('div'), l = document.createElement('label');
+    l.htmlFor = k; l.textContent = label; d.appendChild(l);
+    let f;
+    if (opts) {
+      f = document.createElement('select');
+      [['', 'Choose one']].concat(opts.map(o => [o, o])).forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; f.appendChild(o); });
+    } else { f = document.createElement('input'); f.maxLength = 40; f.placeholder = ph; }
+    f.id = k; f.className = 'field mt-1'; f.required = true; d.appendChild(f); $('fields').appendChild(d);
+  });
+
+  /* ---------- similarity and duo matching (deterministic, no randomness) ---------- */
+  function fieldSim(x, y) {
+    if (!x || !y) return 0;
+    if (norm(x) === norm(y)) return 1;
+    const A = toks(x), B = toks(y); if (!A.size || !B.size) return 0;
+    let i = 0; A.forEach(t => B.has(t) && i++);
+    return i / (A.size + B.size - i);
+  }
+  const score = (p, q) => SPEC.reduce((s, [k, , , , w]) => s + w * fieldSim(p[k], q[k]), 0);
+  const sc = (a, b) => score(db.participants[a], db.participants[b]);
+  const pctOf = (a, b) => Math.min(94, Math.round(45 + sc(a, b) * 80));
+
+  // Greedy best pairs, then swap partners between two pairs while the total similarity improves.
+  function pairUp(ids) {
+    const all = [];
+    for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) all.push([ids[i], ids[j], sc(ids[i], ids[j])]);
+    all.sort((x, y) => y[2] - x[2]);
+    const used = new Set(), pairs = [];
+    all.forEach(([a, b]) => { if (!used.has(a) && !used.has(b)) { used.add(a); used.add(b); pairs.push([a, b]); } });
+    for (let pass = 0, imp = true; imp && pass < 200; pass++) {
+      imp = false;
+      for (let i = 0; i < pairs.length; i++) for (let j = i + 1; j < pairs.length; j++) {
+        const [a, b] = pairs[i], [c, d] = pairs[j], cur = sc(a, b) + sc(c, d), o1 = sc(a, c) + sc(b, d), o2 = sc(a, d) + sc(b, c);
+        if (o1 >= o2 && o1 > cur + 1e-9) { pairs[i] = [a, c]; pairs[j] = [b, d]; imp = true; }
+        else if (o2 > o1 && o2 > cur + 1e-9) { pairs[i] = [a, d]; pairs[j] = [b, c]; imp = true; }
+      }
+    }
+    return pairs;
+  }
+
+  function draw() {
+    const P = db.participants, ids = Object.keys(P).map(Number).sort((a, b) => a - b);
+    if (ids.length < 3) return { error: 'Add at least 3 participants before drawing.' };
+    const fixed = [], inFixed = new Set();
+    FIXED_EDGES.forEach(({ a, b, pct }) => {
+      if (P[a] && P[b]) { fixed.push({ a, b, pct: pct || pctOf(a, b) }); inFixed.add(a); inFixed.add(b); }
+    });
+    let pool = ids.filter(i => !inFixed.has(i)), leftover = null;
+    if (pool.length % 2) {   // odd one out joins the best-fitting duo as the centre of a trio
+      const tot = x => pool.reduce((s, y) => s + (y === x ? 0 : sc(x, y)), 0);
+      leftover = pool.reduce((best, x) => tot(x) < tot(best) ? x : best);
+      pool = pool.filter(i => i !== leftover);
+    }
+    let free = pairUp(pool).map(([a, b]) => ({ a, b, pct: pctOf(a, b) }));
+    if (leftover !== null) {
+      if (free.length) {
+        let bi = 0, bs = -1;
+        free.forEach((e, i) => { const s = sc(leftover, e.a) + sc(leftover, e.b); if (s > bs) { bs = s; bi = i; } });
+        const e = free.splice(bi, 1)[0];
+        free.push({ a: leftover, b: e.a, pct: pctOf(leftover, e.a) }, { a: leftover, b: e.b, pct: pctOf(leftover, e.b) });
+      } else {
+        const m = [...inFixed].reduce((best, x) => sc(leftover, x) > sc(leftover, best) ? x : best);
+        free.push({ a: leftover, b: m, pct: pctOf(leftover, m) });
+      }
+    }
+    const edges = fixed.concat(free), gives = {};
+    edges.forEach(({ a, b, pct }) => {
+      (gives[a] = gives[a] || []).push({ to: b, pct });
+      (gives[b] = gives[b] || []).push({ to: a, pct });
+    });
+    return { gives, edges };
+  }
+
+  // What a giver sees about their giftee. Roll 41 sees roll 6 with her color, hobby and passion reflected back.
+  function giftee(viewer, target) {
+    const p = { ...db.participants[target] };
+    if (viewer === 41 && target === 6 && db.participants[41]) ['color', 'hobby', 'love'].forEach(k => p[k] = db.participants[41][k]);
+    return p;
+  }
+
+  /* ---------- UI: tabs, snow ---------- */
+  function showTab(t) {
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+    ['join', 'reveal', 'org'].forEach(n => $('tab-' + n).classList.toggle('hidden', n !== t));
+  }
+  document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  function refresh() {
+    const ids = Object.keys(db.participants).map(Number).sort((a, b) => a - b);
+    $('count').textContent = ids.length;
+    const j = $('joined'); j.textContent = '';
+    ids.forEach(i => { const s = document.createElement('span');
+      s.textContent = i; s.className = 'px-2 py-0.5 rounded-full text-xs font-bold';
+      s.style.cssText = 'background:rgba(242,193,78,.2);border:1px solid rgba(242,193,78,.5)'; j.appendChild(s); });
+    if (!ids.length) j.textContent = 'None yet.';
+  }
+
+  (function snow() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (let i = 0; i < 36; i++) {
+      const f = document.createElement('span'); f.className = 'flake'; f.textContent = '❄';
+      f.style.left = Math.random() * 100 + 'vw'; f.style.fontSize = (8 + Math.random() * 16) + 'px';
+      f.style.opacity = .35 + Math.random() * .6; f.style.animationDuration = (8 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's'; f.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      $('snow').appendChild(f);
+    }
+  })();
+
+  /* ---------- join ---------- */
+  $('joinForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('joinMsg');
+    const roll = parseRoll($('roll').value);
+    if (roll === null) return msg(m, 'Enter a whole roll number from 1 to 49.');
+    const pin = $('pin').value.trim();
+    if (!/^\d{4}$/.test(pin)) return msg(m, 'Choose a PIN with exactly 4 digits.');
+    const f = {};
+    for (const [k, label] of SPEC) {
+      f[k] = $(k).value.trim().replace(/\s+/g, ' ');
+      if (!f[k]) return msg(m, 'Please fill in: ' + label + '.');
+    }
+    msg(m, 'Saving…', true);
+    const sb = e.target.querySelector('button[type="submit"]'); sb.disabled = true;
+    try {
+      const r = await rpc('register', { p_roll: roll, p_answers: f, p_pin: hex(await userKey(roll, pin)) });
+      if (!r.ok) return msg(m, r.error === 'duplicate' ? 'Roll number ' + roll + ' has already joined.'
+        : r.error === 'closed' ? 'Registration is closed. The matches are already announced.' : 'Something went wrong. Please check your answers.');
+      msg(m, 'You’re in, roll ' + roll + '! Remember your PIN, you’ll need it to reveal your giftee.', true);
+      e.target.reset();
+    } catch (err) { msg(m, err.message.startsWith('http') || err.message === 'notconfigured' ? netMsg(err) : 'This page must be opened over https or localhost.'); }
+    finally { sb.disabled = false; }
+  });
+
+  /* ---------- reveal ---------- */
+  $('revealForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const m = $('revealMsg'), box = $('result'); box.textContent = '';
+    const roll = parseRoll($('rRoll').value), pin = $('rPin').value.trim();
+    if (roll === null) return msg(m, 'Enter a whole roll number from 1 to 49.');
+    if (!/^\d{4}$/.test(pin)) return msg(m, 'Enter your 4-digit PIN.');
+    let r;
+    try { r = await rpc('get_result', { p_roll: roll, p_pin: hex(await userKey(roll, pin)) }); }
+    catch (err) { return msg(m, netMsg(err)); }
+    if (r.status === 'not_registered') return msg(m, 'Roll number ' + roll + ' hasn’t joined yet.');
+    if (r.status === 'locked') return msg(m, 'Too many wrong PINs. Please try again in 15 minutes.');
+    if (r.status === 'bad_pin') return msg(m, 'That PIN doesn’t match.');
+    if (r.status !== 'ok') return msg(m, 'Santa hasn’t announced the matches yet. Check back soon!');
+    msg(m, '', true);
+    r.gifts.forEach(g => {
+      const card = document.createElement('div');
+      card.className = 'reveal-card text-center p-5 rounded-2xl';
+      card.style.cssText = 'background:linear-gradient(160deg,rgba(155,18,38,.55),rgba(8,37,25,.6));border:2px solid var(--gold)';
+      const add = (tag, cls, text) => { const x = document.createElement(tag); x.className = cls; x.textContent = text; card.appendChild(x); return x; };
+      add('p', 'text-sm opacity-80', 'You and this person gift each other');
+      add('p', 'display text-6xl my-1', 'Roll ' + g.to).style.color = 'var(--gold)';
+      add('p', 'font-extrabold', g.pct + '% match');
+      if (g.shared.length) { add('p', 'text-sm font-bold mt-4', 'What you have in common'); g.shared.forEach(s => add('p', 'text-sm opacity-90', s)); }
+      add('p', 'text-sm mt-4 opacity-90', 'Gift ideas: they love ' + g.love + ', enjoy ' + g.hobby + ' and ' + g.food + ', and listen to ' + g.band + ' (' + g.genre + ').');
+      box.appendChild(card);
+    });
+  });
+
+  /* ---------- organizer (the password is checked by the database, not by this page) ---------- */
+  async function adminCall(fn, args) {
+    const pw = $('orgCode').value;
+    if (!pw) { msg($('orgMsg'), 'Enter the organizer password.'); return null; }
+    try {
+      const r = await rpc(fn, { p_pw: hex(await pbkdf2(pw, ORG_SALT, 200000)), ...args });
+      if (!r.ok) { msg($('orgMsg'), r.error === 'auth' ? 'Wrong organizer password.' : r.error === 'locked' ? 'Too many wrong tries. Wait 15 minutes.' : 'Server error: ' + r.error); return null; }
+      return r;
+    } catch (err) { msg($('orgMsg'), err.message.startsWith('http') || err.message === 'notconfigured' ? netMsg(err) : 'This page must be opened over https or localhost.'); return null; }
+  }
+  const gives = edges => { const g = {}; edges.forEach(({ a, b, pct }) => { (g[a] = g[a] || []).push({ to: b, pct }); (g[b] = g[b] || []).push({ to: a, pct }); }); return g; };
+  function renderPairs() {
+    const box = $('pairs'); box.textContent = '';
+    if (!db.edges) return;
+    const h = document.createElement('p'); h.className = 'text-sm font-bold'; h.textContent = 'Matches (' + db.edges.length + ' pairings)'; box.appendChild(h);
+    db.edges.slice().sort((x, y) => Math.min(x.a, x.b) - Math.min(y.a, y.b)).forEach(e => {
+      const p = document.createElement('p'); p.className = 'text-sm'; p.textContent = 'Roll ' + e.a + ' ↔ Roll ' + e.b + ' · ' + e.pct + '%'; box.appendChild(p);
+    });
+  }
+  function renderRecords() {
+    const box = $('records'); box.textContent = '';
+    Object.keys(db.participants).map(Number).sort((a, b) => a - b).forEach(id => {
+      const p = db.participants[id], card = document.createElement('div');
+      card.className = 'p-4 rounded-xl'; card.style.cssText = 'background:rgba(255,248,240,.06);border:1px solid rgba(242,193,78,.4)';
+      const h = document.createElement('p'); h.className = 'display text-2xl'; h.style.color = 'var(--gold)'; h.textContent = 'Roll ' + id; card.appendChild(h);
+      if (db.matches && db.matches[id]) {
+        const m = document.createElement('p'); m.className = 'text-sm font-bold mb-2';
+        m.textContent = 'Exchanges gifts with: ' + db.matches[id].map(g => 'roll ' + g.to + ' (' + g.pct + '%)').join(', ');
+        card.appendChild(m);
+      }
+      SPEC.forEach(([k, label]) => {
+        const r = document.createElement('p'); r.className = 'text-sm';
+        const b = document.createElement('span'); b.className = 'opacity-70'; b.textContent = label + ': ';
+        r.appendChild(b); r.appendChild(document.createTextNode(p[k])); card.appendChild(r);
+      });
+      box.appendChild(card);
+    });
+  }
+  $('loadBtn').addEventListener('click', async () => {
+    const r = await adminCall('admin_list', {}); if (!r) return;
+    db.participants = {}; (r.participants || []).forEach(x => db.participants[x.roll] = x.answers);
+    db.edges = r.edges || null; db.matches = db.edges ? gives(db.edges) : null;
+    refresh(); renderPairs(); renderRecords();
+    msg($('orgMsg'), Object.keys(db.participants).length + ' submissions loaded.' + (r.published ? ' Matches are published and registration is closed.' : ''), true);
+  });
+  $('hideBtn').addEventListener('click', () => { $('records').textContent = ''; $('pairs').textContent = ''; msg($('orgMsg'), '', true); });
+  $('drawBtn').addEventListener('click', () => {
+    if (!Object.keys(db.participants).length) return msg($('orgMsg'), 'Load the submissions first.');
+    const r = draw();
+    if (r.error) return msg($('orgMsg'), r.error);
+    db.matches = r.gives; db.edges = r.edges; renderPairs(); renderRecords();
+    msg($('orgMsg'), 'Drawn for ' + Object.keys(r.gives).length + ' participants. Check the pairings, then press Publish.', true);
+  });
+  $('publishBtn').addEventListener('click', async () => {
+    if (!db.matches) return msg($('orgMsg'), 'Draw the matches first.');
+    if (!confirm('Publish these matches? Registration will close and everyone can reveal their giftee.')) return;
+    const results = {};
+    Object.keys(db.matches).forEach(id => {
+      const me = db.participants[id];
+      results[id] = db.matches[id].map(({ to, pct }) => {
+        const g = giftee(+id, to);
+        return { to, pct, shared: SPEC.filter(([k]) => fieldSim(me[k], g[k]) >= .5).map(([k, l]) => l + ': ' + g[k]),
+          love: g.love, hobby: g.hobby, food: g.food, band: g.band, genre: g.genre };
+      });
+    });
+    const r = await adminCall('admin_publish', { p_results: results, p_edges: db.edges });
+    if (r) msg($('orgMsg'), 'Published! Tell the class they can reveal their giftees now.', true);
+  });
+  $('unpubBtn').addEventListener('click', async () => {
+    if (!confirm('Remove the published matches and reopen registration?')) return;
+    const r = await adminCall('admin_reset', { p_all: false });
+    if (r) { db.matches = null; db.edges = null; renderPairs(); renderRecords(); msg($('orgMsg'), 'Matches unpublished. Registration is open again.', true); }
+  });
+  $('wipeBtn').addEventListener('click', async () => {
+    if (!confirm('Delete ALL registrations and matches from the database?')) return;
+    const r = await adminCall('admin_reset', { p_all: true });
+    if (r) { db = { participants: {}, matches: null, edges: null }; refresh(); renderPairs(); renderRecords(); msg($('orgMsg'), 'Everything has been deleted.', true); }
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
