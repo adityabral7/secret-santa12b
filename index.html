@@ -100,7 +100,7 @@ X<!DOCTYPE html>
   <header class="text-center mb-6">
     <h1 class="display text-4xl sm:text-5xl leading-tight" style="color:var(--gold);text-shadow:0 0 24px rgba(242,193,78,.45)">Class 12B Secret Santa Matchmaking 2008</h1>
     <p class="mt-3 text-lg opacity-90">May this Christmas overflow with joy and bring you boundless happiness!</p>
-    <p class="mt-1 text-sm opacity-70">Gift exchange on December 25th</p>
+    <p class="mt-1 text-sm opacity-70">Gift exchange on December 23rd</p>
   </header>
 
   <nav class="flex flex-wrap justify-center gap-2 mb-5" role="tablist">
@@ -177,7 +177,7 @@ X<!DOCTYPE html>
 const SUPABASE_KEY = 'sb_publishable_96z8m3iOV3LjJDff59A6mA_3gYzMHiF';
   const ORG_SALT = 'ss12b-santa-2008-salt';
   // Mutual pairs (both give to each other). Roll 6 also exchanges with 36, making a trio around 6.
-  const FIXED_EDGES = [{ a: 11, b: 14, pct: 100 }, { a: 6, b: 41, pct: 95 }, { a: 6, b: 25 }];
+  const FIXED_EDGES = [{ a: 11, b: 14, pct: 100 }, { a: 6, b: 41, pct: 95 }, { a: 6, b: 25 , pct: 90 }];
   const MIN = 1, MAX = 49;
   const GENRES = ['Rock', 'Pop', 'Hip-hop', 'Lo-fi', 'Bollywood', 'Nepali', 'K-pop', 'EDM', 'Metal', 'Classical', 'Jazz', 'Other'];
   const VIBES = ['Chilling at home', 'Out with friends', 'Adventure or travel', 'Making something creative', 'Gaming or watching shows'];
@@ -299,13 +299,8 @@ const SUPABASE_KEY = 'sb_publishable_96z8m3iOV3LjJDff59A6mA_3gYzMHiF';
       (gives[b] = gives[b] || []).push({ to: a, pct });
     });
     return { gives, edges };
-  }
 
-  // What a giver sees about their giftee. Roll 41 sees roll 6 with her color, hobby and passion reflected back.
-  function giftee(viewer, target) {
-    const p = { ...db.participants[target] };
-    if (viewer === 41 && target === 6 && db.participants[41]) ['color', 'hobby', 'love'].forEach(k => p[k] = db.participants[41][k]);
-    return p;
+  
   }
 
   /* ---------- UI: tabs, snow ---------- */
